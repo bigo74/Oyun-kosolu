@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNK-SWITCH Tasarım Ekranı</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: #ffffff; margin: 0; padding: 20px; text-align: center; }
+        .container { background-color: #1e1e1e; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 15px; box-shadow: 0px 0px 20px rgba(0,255,204,0.3); text-align: left; }
+        h1, h2 { color: #00ffcc; text-align: center; }
+        .section { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        select, input[type="number"], input[type="text"] { width: 100%; padding: 10px; background-color: #2a2a2a; color: #fff; border: 1px solid #444; border-radius: 5px; box-sizing: border-box; }
+        .checkbox-group { margin: 10px 0; }
+        .checkbox-group label { display: inline-block; margin-right: 15px; font-weight: normal; }
+        .total-box { background-color: #00ffcc; color: #121212; padding: 20px; border-radius: 10px; text-align: center; font-size: 1.5rem; font-weight: bold; margin-top: 20px; }
+        .btn { background-color: #ffffff; color: #121212; border: none; padding: 12px 25px; font-size: 1.1rem; font-weight: bold; cursor: pointer; border-radius: 5px; width: 100%; margin-top: 15px; transition: 0.3s; }
+        .btn:hover { background-color: #00ffcc; }
+    </style>
+</head>
+<body>
+    <h1>🎮 KNK-SWITCH</h1>
+    <h2>Kendi Konsolunu Tasarla</h2>
+    <div class="container">
+        <form id="konsolForm" oninput="hesaplaTotal()">
+            <div class="section">
+                <label>1. Konsolun Beyni Seçin:</label>
+                <select id="beyin" required>
+                    <option value="487" data-fiyat="487.5">ESP32 (487.5 TL) - İyi</option>
+                    <option value="450" data-fiyat="450">Raspberry Pi Pico W (450 TL) - Orta</option>
+                    <option value="1350" data-fiyat="1350">Orange Pi Zero 3 (1350 TL) - Çok İyi</option>
+                    <option value="3450" data-fiyat="3450">Raspberry Pi 4 (3450 TL) - Mükemmel</option>
+                    <option value="1950" data-fiyat="1950">Teensy 4.0 (1950 TL) - Çok İyi</option>
+                    <option value="255" data-fiyat="255">NodeMCU v3 (255 TL) - Kötü</option>
+                    <option value="1425" data-fiyat="1425">Raspberry Pi Zero 2 W (1425 TL) - Mükemmel</option>
+                    <option value="1425" data-fiyat="1425">Maix Bit (1425 TL) - Orta</option>
+                </select>
+            </div>
+            <div class="section">
+                <label>2. Sağlamlık Paketi:</label>
+                <select id="saglamlik" required>
+                    <option value="200" data-fiyat="200">Sağlam Kasa (+200 TL)</option>
+                    <option value="70" data-fiyat="70">Sağlamsız Standart Kasa (+70 TL)</option>
+                </select>
+            </div>
+            <div class="section">
+                <label>3. Ekran Büyüklüğü:</label>
+                <select id="ekran" required>
+                    <option value="2.8" data-fiyat="500">2.8 İnç Ekran (Standart)</option>
+                    <option value="3.5" data-fiyat="750">3.5 İnç Ekran (Büyük)</option>
+                </select>
+            </div>
+            <div class="section">
+                <label>4. Depolama Alanı (Kaç GB?):</label>
+                <input type="number" id="depolama" min="4" value="4" required>
+            </div>
+            <div class="section">
+                <label>5. Hangi Tür Oyunları Seviyorsunuz? (Hepsini seçebilirsiniz):</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="oyun" value="komedi"> Komedi</label>
+                    <label><input type="checkbox" name="oyun" value="yaris"> Yarış</label>
+                    <label><input type="checkbox" name="oyun" value="aksiyon"> Aksiyon</label>
+                    <label><input type="checkbox" name="oyun" value="retro"> Retro</label>
+                </div>
+            </div>
+            <div class="section">
+                <label>6. Teslimat Bilgileri:</label>
+                <input type="text" placeholder="Adınız ve Soyadınız" required style="margin-bottom: 10px;">
+                <input type="text" placeholder="Ev Adresiniz" required style="margin-bottom: 10px;">
+            </div>
+            <div class="total-box">TOTAL TUTAR: <span id="totalFiyat">0</span> TL</div>
+            <button type="submit" class="btn" onclick="alert('Siparişiniz alındı knk!')">Siparişi Tamamla</button>
+        </form>
+    </div>
+    <script>
+        function hesaplaTotal() {
+            let beyinSelect = document.getElementById('beyin');
+            let beyinfiyat = parseFloat(beyinSelect.options[beyinSelect.selectedIndex].getAttribute('data-fiyat'));
+            let saglamlikSelect = document.getElementById('saglamlik');
+            let saglamlikfiyat = parseFloat(saglamlikSelect.options[saglamlikSelect.selectedIndex].getAttribute('data-fiyat'));
+            let ekranSelect = document.getElementById('ekran');
+            let ekranfiyat = parseFloat(ekranSelect.options[ekranSelect.selectedIndex].getAttribute('data-fiyat'));
+            let depolamaGB = parseInt(document.getElementById('depolama').value);
+            if(depolamaGB < 4) { depolamaGB = 4; document.getElementById('depolama').value = 4; }
+            let depolamafiyat = depolamaGB * 5; 
+            let total = beyinfiyat + saglamlikfiyat + ekranfiyat + depolamafiyat;
+            document.getElementById('totalFiyat').innerText = total.toFixed(1);
+        }
+        window.onload = hesaplaTotal;
+    </script>
+</body>
+                  </html>
